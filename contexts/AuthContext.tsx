@@ -4,7 +4,19 @@ interface User {
     email: string;
 }
 
-interface StoredUserCredentials {
+interface StoredUser {
+    fullName: string;
+    email: string;
+    password: string; // In a real app, this would be a hash
+}
+
+interface LoginCredentials {
+    email: string;
+    password: string;
+}
+
+interface RegisterCredentials {
+    fullName: string;
     email: string;
     password: string;
 }
@@ -12,9 +24,11 @@ interface StoredUserCredentials {
 interface AuthContextType {
     user: User | null;
     loading: boolean;
-    login: (credentials: StoredUserCredentials) => Promise<void>;
-    register: (credentials: StoredUserCredentials) => Promise<void>;
+    login: (credentials: LoginCredentials) => Promise<void>;
+    register: (credentials: RegisterCredentials) => Promise<void>;
     logout: () => void;
+    forgotPassword: (email: string, newPassword: string) => Promise<void>;
+    userExists: (email: string) => Promise<boolean>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -40,7 +54,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
     }, []);
 
-    const getUsers = (): Record<string, StoredUserCredentials> => {
+    const getUsers = (): Record<string, StoredUser> => {
         try {
             const users = localStorage.getItem(USERS_STORAGE_KEY);
             return users ? JSON.parse(users) : {};
@@ -50,7 +64,7 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         }
     };
 
-    const saveUsers = (users: Record<string, StoredUserCredentials>) => {
+    const saveUsers = (users: Record<string, StoredUser>) => {
         localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(users));
     };
 
@@ -59,20 +73,22 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         setUser(userData);
     };
     
-    const register = async ({ email, password }: StoredUserCredentials): Promise<void> => {
+    const register = async ({ fullName, email, password }: RegisterCredentials): Promise<void> => {
+        // Simulate network delay
+        await new Promise(res => setTimeout(res, 500));
         const users = getUsers();
         if (users[email]) {
             throw new Error('User with this email already exists.');
         }
         
-        users[email] = { email, password };
+        users[email] = { fullName, email, password };
         saveUsers(users);
-        
-        // After registering, log the user in automatically
-        loginUser({ email });
+        // Do not log in after registration, user should be redirected to login page
     };
 
-    const login = async ({ email, password }: StoredUserCredentials): Promise<void> => {
+    const login = async ({ email, password }: LoginCredentials): Promise<void> => {
+        // Simulate network delay
+        await new Promise(res => setTimeout(res, 500));
         const users = getUsers();
         const storedUser = users[email];
 
@@ -83,13 +99,31 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         loginUser({ email });
     };
 
+    const forgotPassword = async (email: string, newPassword: string): Promise<void> => {
+        // Simulate network delay
+        await new Promise(res => setTimeout(res, 500));
+        const users = getUsers();
+        if (!users[email]) {
+            throw new Error('No user found with this email.');
+        }
+        users[email].password = newPassword;
+        saveUsers(users);
+    };
+
+    const userExists = async (email: string): Promise<boolean> => {
+        // Simulate network delay
+        await new Promise(res => setTimeout(res, 500));
+        const users = getUsers();
+        return !!users[email];
+    };
+
     const logout = () => {
         localStorage.removeItem('loggedInUser');
         setUser(null);
     };
 
     return (
-        <AuthContext.Provider value={{ user, loading, login, register, logout }}>
+        <AuthContext.Provider value={{ user, loading, login, register, logout, forgotPassword, userExists }}>
             {children}
         </AuthContext.Provider>
     );
