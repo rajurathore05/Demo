@@ -12,6 +12,9 @@ export enum View {
 
 export type OrderType = 'Market' | 'Limit';
 
+export type CryptoCategory = 'ALL' | 'NEW' | 'LAYER 1' | 'SMART CONTRACT' | 'MEME' | 'AI' | 'DEFI' | 'GAMING' | 'INFRASTRUCTURE';
+
+
 export interface CryptoPair {
     symbol: string;
     name: string;
@@ -26,6 +29,7 @@ export interface CryptoPair {
     openInterest: number;
     fundingRate: number;
     circulatingSupply: number;
+    category?: CryptoCategory;
 }
 
 export interface Trade {

@@ -26,6 +26,7 @@ const App: React.FC = () => {
     const [openPositions, setOpenPositions] = useState<Position[]>([]);
     const [openOrders, setOpenOrders] = useState<OpenOrder[]>([]);
     const [tradeHistory, setTradeHistory] = useState<Trade[]>([]);
+    const [watchlist, setWatchlist] = useState<string[]>([]);
 
     // UI and App States
     const [activeView, setActiveView] = useState<View>(View.Home);
@@ -55,12 +56,14 @@ const App: React.FC = () => {
                 setOpenPositions(parsedData.openPositions || []);
                 setOpenOrders(parsedData.openOrders || []);
                 setTradeHistory(parsedData.tradeHistory || []);
+                setWatchlist(parsedData.watchlist || []);
             } else {
                 // Initialize for new user
                 setBalance(INITIAL_BALANCE);
                 setOpenPositions([]);
                 setOpenOrders([]);
                 setTradeHistory([]);
+                setWatchlist([]);
             }
         }
     }, [user]);
@@ -72,11 +75,12 @@ const App: React.FC = () => {
                 balance,
                 openPositions,
                 openOrders,
-                tradeHistory
+                tradeHistory,
+                watchlist
             };
             localStorage.setItem(`userData_${user.email}`, JSON.stringify(userData));
         }
-    }, [balance, openPositions, openOrders, tradeHistory, user]);
+    }, [balance, openPositions, openOrders, tradeHistory, watchlist, user]);
 
 
     const showNotification = (message: string, type: 'success' | 'error') => {
@@ -497,6 +501,8 @@ const App: React.FC = () => {
                         setSelectedPair(pair);
                         setActiveView(View.Trade);
                     }}
+                    watchlist={watchlist}
+                    setWatchlist={setWatchlist}
                 />;
             case View.Charts:
                  return <ChartsView 

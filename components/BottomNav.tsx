@@ -28,8 +28,8 @@ const BottomNav: React.FC<BottomNavProps> = ({ activeView, setActiveView }) => {
                             onClick={() => setActiveView(item.view)}
                             className="flex flex-col items-center justify-center space-y-1 w-full h-full transition-colors text-gray-400 hover:text-white"
                         >
-                            <item.icon className={`h-6 w-6 text-gray-400`} />
-                            <span className={`text-xs font-medium ${isActive ? 'text-green-400' : 'text-gray-400'}`}>{item.label}</span>
+                            <item.icon className={`h-6 w-6 ${isActive ? 'text-orange-400' : 'text-gray-400'}`} />
+                            <span className={`text-xs font-medium ${isActive ? 'text-orange-400' : 'text-gray-400'}`}>{item.label}</span>
                         </button>
                     );
                 })}
