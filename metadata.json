@@ -1,0 +1,5 @@
+{
+  "name": "DeltaX",
+  "description": "A demo crypto trading application that allows new users to practice trading safely with virtual money. Features real-time price tracking, a virtual wallet, buy/sell functionality, portfolio tracking, and an AI-powered trading assistant.",
+  "requestFramePermissions": []
+}

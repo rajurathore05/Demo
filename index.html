@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeltaX</title>
+
+    <!-- Meta Tags for SEO and social sharing -->
+    <meta name="description" content="A demo crypto trading application that allows new users to practice trading safely with virtual money. Features real-time price tracking, a virtual wallet, buy/sell functionality, portfolio tracking, and an AI-powered trading assistant." />
+    <meta name="theme-color" content="#171b26" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3e%3cdefs%3e%3clinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3e%3cstop offset='0%25' stop-color='%2322c55e' /%3e%3cstop offset='100%25' stop-color='%233b82f6' /%3e%3c/linearGradient%3e%3c/defs%3e%3cpolygon points='50,15 90,85 10,85' fill='url(%23g)'/%3e%3c/svg%3e" />
+    <link rel="apple-touch-icon" href="data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3e%3crect width='180' height='180' rx='30' fill='%23171b26'/%3e%3cdefs%3e%3clinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3e%3cstop offset='0%25' stop-color='%2322c55e' /%3e%3cstop offset='100%25' stop-color='%233b82f6' /%3e%3c/linearGradient%3e%3c/defs%3e%3cpolygon points='90,40 140,140 40,140' fill='url(%23g)'/%3e%3c/svg%3e" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com?plugins=forms"></script>
+    <style>
+        body {
+            overscroll-behavior-y: contain;
+            font-family: 'Inter', sans-serif;
+        }
+        /* Added for custom scrollbar hiding */
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;  /* IE and Edge */
+            scrollbar-width: none;  /* Firefox */
+        }
+        /* Added for slow spin animation on market cap */
+        @keyframes spin {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        .animate-spin-slow {
+          animation: spin 3s linear infinite;
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "react": "https://esm.sh/react@^19.1.1",
+    "recharts": "https://esm.sh/recharts@^3.1.2",
+    "@google/genai": "https://esm.sh/@google/genai@^1.15.0",
+    "lightweight-charts": "https://esm.sh/lightweight-charts@4.1.6"
+  }
+}
+</script>
+</head>
+<body class="bg-[#171b26] text-gray-100">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
